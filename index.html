@@ -9,8 +9,7 @@
     
     <!-- Primary SEO — title matches real search queries -->
     <title>Cron Expression Decoder — GitHub Actions, AWS EventBridge, Quartz & Unix</title>
-    <meta name="description" content="Free cron expression decoder and generator. Supports GitHub Actions, AWS EventBridge, Quartz Scheduler, and Unix cron. See plain-English descriptions, next 10 run times, and shareable links. No signup required." />
-    <meta name="keywords" content="cron expression, cron generator, crontab, cron decoder, github actions schedule, aws eventbridge cron, quartz cron, cron expression editor, cron job generator, cron parser, cron expression validator, cron schedule generator, crontab generator, unix cron" />
+    <meta name="description" content="Free cron expression decoder and generator for Linux crontab, GitHub Actions, AWS EventBridge and Quartz. Plain-English explanations, next 10 run times in any time zone, and shareable links. No signup." />
     <meta name="author" content="Panchak2d" />
     <link rel="canonical" href="https://panchak2d.github.io/crontab-help/" />
 
@@ -20,10 +19,15 @@
     <meta property="og:title" content="Cron Expression Decoder — GitHub Actions, AWS EventBridge, Quartz" />
     <meta property="og:description" content="Type any cron expression. Get an instant plain-English description, next 10 run times, and a shareable link. Supports GitHub Actions, AWS EventBridge, Quartz, and Unix cron." />
     <meta property="og:site_name" content="crontab.help" />
+    <meta property="og:image" content="https://panchak2d.github.io/crontab-help/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="crontab.help decoding */5 * * * * as every 5 minutes" />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cron Expression Decoder — crontab.help" />
+    <meta name="twitter:image" content="https://panchak2d.github.io/crontab-help/og.png" />
     <meta name="twitter:description" content="Free cron decoder. GitHub Actions, AWS EventBridge, Quartz, Unix. Instant plain-English descriptions + next run times." />
 
     <!-- Structured Data — tells Google this is a free web app -->
@@ -59,7 +63,11 @@
 
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <h1>crontab.help: cron expression decoder and generator</h1>
+      <p>Decode, build and test cron expressions for Linux crontab, GitHub Actions, AWS EventBridge and Quartz Scheduler. Get a plain-English description and the next 10 run times, free and in your browser.</p>
+      <noscript>JavaScript is required to run the cron decoder.</noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

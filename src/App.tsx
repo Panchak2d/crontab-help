@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useCronState } from './hooks/useCronState';
 import { useUrlSync } from './hooks/useUrlSync';
 import { FormatSelector } from './components/FormatSelector';
@@ -13,8 +13,11 @@ import { CopyActions } from './components/CopyActions';
 import { SyntaxReference } from './components/SyntaxReference';
 import { ScheduleBuilder } from './components/ScheduleBuilder';
 import { LanguageSelect } from './components/LanguageSelect';
+import { AboutSection } from './components/AboutSection';
+import { Insights } from './components/Insights';
 import { localeDir, localeLangTag } from './utils/locale';
 import { convertExpression } from './core/builder';
+import { getWarnings, hourlyRuns } from './core/insights';
 import type { CronFormat } from './types';
 
 export default function App() {
@@ -43,13 +46,15 @@ export default function App() {
     setFormat(next);
   }
 
+  const hourly = useMemo(
+    () => (parseResult.isValid ? hourlyRuns(expression, format, timezone) : null),
+    [parseResult.isValid, expression, format, timezone],
+  );
+  const warnings = parseResult.isValid ? getWarnings(expression, format, parseResult.nextDates) : [];
+
   // Validator and placeholder messages are English regardless of the chosen locale
   const isTranslated = !describeResult.isError && expression.trim().length > 0;
   const descLocale = isTranslated ? descriptionLocale : 'en';
-
-  const edgeState = !expression.trim()
-    ? 'empty'
-    : parseResult.isValid ? 'valid' : 'invalid';
 
   return (
     <div className="app">
@@ -73,8 +78,13 @@ export default function App() {
         </div>
       </header>
 
+      <p className="app-tagline">
+        Decode, build and test cron expressions for Linux, GitHub Actions, AWS EventBridge and Quartz. Instant plain
+        English, next run times and shareable links, right in your browser.
+      </p>
+
       <main className="app-main">
-        <div className={`editor-zone editor-zone--${edgeState}`}>
+        <div className="editor-zone">
           <FormatSelector currentFormat={format} onChange={handleFormatChange} />
 
           <div className="format-support-strip" aria-label="Supported formats">
@@ -119,6 +129,7 @@ export default function App() {
             activeFieldIndex={cursorFieldIndex}
             errorFieldIndex={parseResult.isValid ? -1 : parseResult.fieldIndex}
           />
+          <Insights warnings={warnings} hourly={hourly} />
         </div>
 
         <ScheduleBuilder expression={expression} format={format} onChange={setExpression} />
@@ -138,6 +149,8 @@ export default function App() {
         </div>
 
         <SyntaxReference currentFormat={format} />
+
+        <AboutSection />
       </main>
 
       <footer className="app-footer">

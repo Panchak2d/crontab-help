@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import type { CronFormat } from '../types';
 import { CRON_PRESETS } from '../utils/constants';
 
@@ -49,11 +49,23 @@ function buildGroups(format: CronFormat) {
 export function PresetPicker({ currentFormat, onSelect }: Props) {
   // CRON_PRESETS is static — only rebuild groups when the selected format changes
   const groups = useMemo(() => buildGroups(currentFormat), [currentFormat]);
+  const lastSurprise = useRef(-1);
+
+  function surprise() {
+    let index = Math.floor(Math.random() * CRON_PRESETS.length);
+    if (index === lastSurprise.current) index = (index + 1) % CRON_PRESETS.length;
+    lastSurprise.current = index;
+    const preset = CRON_PRESETS[index];
+    onSelect(preset.expression, preset.format);
+  }
 
   return (
     <section className="preset-picker">
       <div className="panel-header">
         <span className="panel-label">Common Presets</span>
+        <button className="surprise-btn" onClick={surprise} title="Load a random schedule">
+          Surprise me
+        </button>
       </div>
       <div className="preset-groups">
         {groups.map(group => (

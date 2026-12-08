@@ -5,7 +5,7 @@
 **Decode any cron expression instantly. See plain English, next run times, and a shareable link.**
 
 [![MIT License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-173%20passing-22c55e?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-181%20passing-22c55e?style=flat-square)](#)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-3b82f6?style=flat-square)](https://github.com/Panchak2d/crontab-help/issues)
 
 **[→ Open the tool](https://panchak2d.github.io/crontab-help/)**
@@ -67,6 +67,8 @@ At 00:00, every 4 hours, Monday through Friday
 
 **9. Share your expression** — click **Share** to copy the URL. The expression is encoded in the link itself, so anyone who opens it sees the same expression immediately.
 
+**10. Catch mistakes and see the day.** Below the field breakdown, a strip shows how often the schedule fires across the next 24 hours, and a warning appears for common traps: day 29–31 skipped in short months, Unix day-of-month plus day-of-week matching either one, and GitHub Actions schedules tighter than 5 minutes. **Surprise me** in the presets panel loads a random schedule to explore.
+
 ---
 
 ## Common expressions
@@ -99,15 +101,16 @@ At 00:00, every 4 hours, Monday through Friday
 
 ---
 
-## Why this instead of crontab.guru?
+## Why crontab.help?
 
-crontab.guru only supports Unix 5-field cron. crontab.help also supports:
+One tool for the scheduler you actually use, not just classic Unix cron:
 
+- **Unix / Linux** — standard 5-field crontab
 - **GitHub Actions** — test your workflow schedule before you push
-- **AWS EventBridge** — validate CloudWatch/EventBridge rules with the year field
+- **AWS EventBridge** — validate rules with the year field and `?` placement
 - **Quartz Scheduler** — 6-field, seconds-first format used by Quartz and Spring
 
-Plus shareable links — paste a URL into a PR comment so your reviewer can see exactly what your schedule does.
+Plus next 10 runs in any time zone, mistake warnings, a schedule builder, 38 languages, and shareable links — paste a URL into a PR comment so your reviewer sees exactly what your schedule does.
 
 ---
 
@@ -130,7 +133,7 @@ git clone https://github.com/Panchak2d/crontab-help
 cd crontab-help
 npm install
 npm run dev      # http://localhost:5173
-npm test         # 173 unit tests
+npm test         # 181 unit tests
 npm run build    # production build
 ```
 
